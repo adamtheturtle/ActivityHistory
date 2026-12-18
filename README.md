@@ -10,7 +10,7 @@ The package has no external dependencies.
 Add the package to a Swift 6.2 or later project.
 
 ```swift
-.package(url: "https://github.com/adamtheturtle/ActivityHistory.git", from: "0.1.0")
+.package(url: "https://github.com/adamtheturtle/ActivityHistory.git", from: "0.2.0")
 ```
 
 Add `.product(name: "ActivityHistory", package: "ActivityHistory")` to the consuming target.
@@ -59,3 +59,10 @@ Run `swift test` for the package tests and `bash Integration/test.sh` for a ten-
 
 Extracted from [buddy-kit](https://github.com/adamtheturtle/buddy-kit).
 Released under the [MIT license](LICENSE).
+
+## Displaying untrusted fields
+
+Use `ActivityText.firstLine(message, maxCharacters: 120, maxBytes: 480)` to keep a short error without subsequent lines.
+Use `ActivityText.summary(message, maxCharacters: 160, maxBytes: 640)` when whitespace can be collapsed across lines.
+Both remove control and format characters and limit UTF-8 bytes before JSON encoding.
+Redact private data separately.
